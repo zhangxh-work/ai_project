@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ai.mapper.RoleMapper">
+    
+    <select id="selectRoleUsers" resultType="com.ai.entity.User">
+        SELECT u.* FROM sys_user u
+        INNER JOIN sys_user_role ur ON u.id = ur.user_id
+        WHERE u.is_deleted = 0 AND ur.role_id = #{roleId}
+    </select>
+    
+    <insert id="insertUserRole">
+        INSERT INTO sys_user_role (user_id, role_id) VALUES (#{userId}, #{roleId})
+        ON DUPLICATE KEY UPDATE user_id = user_id
+    </insert>
+    
+    <delete id="deleteUserRole">
+        DELETE FROM sys_user_role WHERE user_id = #{userId} AND role_id = #{roleId}
+    </delete>
+    
+    <select id="selectRolesByUserId" resultType="com.ai.entity.Role">
+        SELECT r.* FROM sys_role r
+        INNER JOIN sys_user_role ur ON r.id = ur.role_id
+        WHERE r.is_deleted = 0 AND ur.user_id = #{userId}
+    </select>
+    
+    <select id="selectAvailableUsers" resultType="com.ai.entity.User">
+        SELECT u.* FROM sys_user u
+        WHERE u.is_deleted = 0 AND u.id NOT IN (
+            SELECT user_id FROM sys_user_role WHERE role_id = #{roleId}
+        )
+        <if test="username != null and username != ''">
+            AND u.username LIKE CONCAT('%', #{username}, '%')
+        </if>
+        <if test="account != null and account != ''">
+            AND u.account LIKE CONCAT('%', #{account}, '%')
+        </if>
+    </select>
+
+</mapper>

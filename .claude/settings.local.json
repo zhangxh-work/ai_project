@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile:*)",
+      "Bash(mvn dependency:resolve -U)",
+      "Bash(mvn dependency:resolve)",
+      "Bash(mvn dependency:tree)",
+      "Bash(timeout 30 mvn spring-boot:run)"
+    ]
+  }
+}

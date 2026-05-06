@@ -1,0 +1,61 @@
+# Created by .ignore support plugin (hsz.mobi)
+### Java template
+# Compiled class file
+*.class
+
+# Log file
+/logs/**
+*.log
+log
+/avue-data/public/lib
+
+# BlueJ files
+*.ctxt
+~$*
+
+outputResult
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+#*.jar
+*.war
+*.nar
+*.ear
+
+*.tar.gz
+～$*.doc
+～$*.docx
+git忽略_*
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+### Example user template template
+### Example user template
+# ignore eclipse files
+.project
+.classpath
+.settings
+.metadata
+# VSCode settings
+.vscode
+# IntelliJ project files
+.idea
+*.iml
+*.lock
+package-lock.json
+out
+gen
+.DS_Store
+target
+dist
+
+
+node_modules
+/.idea/
+/web/mobile/dist/
+/web/manage/dist/
+/web/avue-data/dist/
+/web/front/dist/
+
